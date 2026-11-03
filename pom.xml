@@ -77,8 +77,8 @@
 
 	<repositories>
 		<repository>
-			<id>jopt-maven-public</id>
-			<url>https://public.repo.dna-evolutions.com/repository/maven-public/</url>
+			<id>dna-releases</id>
+			<url>https://repo.dna-evolutions.com/releases</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>

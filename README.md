@@ -217,7 +217,7 @@ If you are running the examples inside the sandbox container, `localhost` refers
 
 - [TourOptimizer Docker repository](https://github.com/DNA-Evolutions/Docker-REST-TourOptimizer)
 - [Java SDK examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples)
-- [Nexus repository](https://nexus.dna-evolutions.net)
+- [Maven repository](https://repo.dna-evolutions.com/releases)
 
 ### Evaluation license
 
