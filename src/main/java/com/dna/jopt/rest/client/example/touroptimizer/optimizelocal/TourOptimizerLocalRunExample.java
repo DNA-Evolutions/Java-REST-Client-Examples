@@ -42,7 +42,7 @@ import com.dna.jopt.rest.client.util.testinputcreation.TestPositionsInput;
  * <h3>Prerequisites</h3>
  * <ol>
  *   <li>Start the TourOptimizer Docker container:
- *       {@code docker run -d --rm --name myJOptTourOptimizer -e SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer}</li>
+ *       {@code docker run -d --rm --name myJOptTourOptimizer -e SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer:2.1.0}</li>
  *   <li>Verify at <a href="http://localhost:8081/">http://localhost:8081/</a>.</li>
  *   <li>Create a {@code secrets/secrets.json} file (see {@link com.dna.jopt.rest.client.example.secretscreation.SecretsCreatorExampleHelper}).</li>
  * </ol>
@@ -70,7 +70,7 @@ public class TourOptimizerLocalRunExample {
 	 * Quick Start: ============== 1) You can also execute:
 	 * 
 	 * docker run -d --rm --name myJOptTourOptimizer -e
-	 * SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer
+	 * SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer:2.1.0
 	 * 
 	 * from any console on any machine with reasonable new docker environment.
 	 * 

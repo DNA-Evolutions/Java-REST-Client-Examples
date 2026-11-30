@@ -18,7 +18,7 @@ Setting up JOpt-TourOptimizer in your Docker environment:
 **1) Running a container (the image will be pulled if absent):**
 
 ```xml
-docker run -d --rm  --name myJOptTourOptimizer -e SPRING_PROFILES_ACTIVE="cors" -p 8081:8081  dnaevolutions/jopt_touroptimizer
+docker run -d --rm  --name myJOptTourOptimizer -e SPRING_PROFILES_ACTIVE="cors" -p 8081:8081  dnaevolutions/jopt_touroptimizer:2.1.0
 ```
 
 Activating the profile "cors" will allow doing REST calls from the same local host from another application.

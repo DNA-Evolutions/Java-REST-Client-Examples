@@ -4,8 +4,8 @@
 
 A fully functional Maven project demonstrating how to interact with the **JOpt.TourOptimizer REST API** from Java. Examples cover the full job lifecycle submitting optimizations, tracking progress via Server-Sent Events, retrieving results, and working with the synchronous run mode. The generated client is built on Spring WebFlux, giving you reactive `Flux` and `Mono` access to every endpoint.
 
-- **Documentation hub:** [dna-evolutions.com/docs/learn-and-explore/rest/rest_client_touroptimizer](https://dna-evolutions.com/docs/learn-and-explore/rest/rest_client_touroptimizer)
-- **TourOptimizer server guide:** [dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer](https://dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
+- **Documentation hub:** [dna-evolutions.com/docs/touroptimizer/api-and-clients](https://dna-evolutions.com/docs/touroptimizer/api-and-clients)
+- **TourOptimizer server guide:** [dna-evolutions.com/docs/touroptimizer/overview](https://dna-evolutions.com/docs/touroptimizer/overview)
 - **Sandbox quickstart:** [dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart](https://dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart)
 - **Interactive API:** [dna-evolutions.com/api](https://dna-evolutions.com/api/)
 - **Java SDK examples:** [github.com/DNA-Evolutions/Java-TourOptimizer-Examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples)
@@ -100,7 +100,7 @@ The examples need a running TourOptimizer instance. The simplest approach is to 
 docker run -d --rm --name jopt-touroptimizer \
   -p 8081:8081 \
   -e SPRING_PROFILES_ACTIVE=cors \
-  dnaevolutions/jopt_touroptimizer:latest
+  dnaevolutions/jopt_touroptimizer:2.1.0
 
 docker run -it -d \
   --name jopt-rest-examples \
@@ -120,7 +120,7 @@ docker run -d --rm --name jopt-touroptimizer \
   --network jopt-network \
   -p 8081:8081 \
   -e SPRING_PROFILES_ACTIVE=cors \
-  dnaevolutions/jopt_touroptimizer:latest
+  dnaevolutions/jopt_touroptimizer:2.1.0
 
 docker run -it -d \
   --name jopt-rest-examples \
@@ -132,7 +132,7 @@ docker run -it -d \
 
 When using a Docker network, point the client at `http://jopt-touroptimizer:8081`.
 
-> **Job mode requires MongoDB.** Examples that use the job endpoints (`POST /api/v1/jobs`, `GET /api/v1/jobs/{jobId}/result`, etc.) require a connected MongoDB instance. Without it, job endpoints are inactive and only the synchronous run endpoints (`POST /api/v1/runs`) are available. See the [TourOptimizer server guide](https://dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer) for the full Docker Compose setup including MongoDB.
+> **Job mode requires MongoDB.** Examples that use the job endpoints (`POST /api/v1/jobs`, `GET /api/v1/jobs/{jobId}/result`, etc.) require a connected MongoDB instance. Without it, job endpoints are inactive and only the synchronous run endpoints (`POST /api/v1/runs`) are available. See the [TourOptimizer server guide](https://dna-evolutions.com/docs/touroptimizer/overview) for the full Docker Compose setup including MongoDB.
 
 ---
 
@@ -205,8 +205,8 @@ If you are running the examples inside the sandbox container, `localhost` refers
 
 ### Documentation
 
-- [REST client and TourOptimizer guide](https://dna-evolutions.com/docs/learn-and-explore/rest/rest_client_touroptimizer)
-- [TourOptimizer server guide](https://dna-evolutions.com/docs/learn-and-explore/rest/rest-server-touroptimizer)
+- [REST client and TourOptimizer guide](https://dna-evolutions.com/docs/touroptimizer/api-and-clients)
+- [TourOptimizer server guide](https://dna-evolutions.com/docs/touroptimizer/overview)
 - [Sandbox quickstart](https://dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart)
 - [Getting started](https://www.dna-evolutions.com/docs/getting-started)
 - [Special features overview](https://dna-evolutions.com/docs/learn-and-explore/special/special_features)

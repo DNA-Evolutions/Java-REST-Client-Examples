@@ -68,7 +68,7 @@ public class TourOptimizerSimpleLocalDockerExample {
 	 * Quick Start: ============== 1) You can also execute:
 	 *
 	 * docker run -d --rm --name myJOptTourOptimizer -e
-	 * SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer
+	 * SPRING_PROFILES_ACTIVE="cors" -p 8081:8081 dnaevolutions/jopt_touroptimizer:2.1.0
 	 *
 	 * from any console on any machine with reasonable new docker environment.
 	 *
