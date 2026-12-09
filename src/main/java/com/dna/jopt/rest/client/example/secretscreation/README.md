@@ -18,7 +18,7 @@ Of course you can also manually place a `secrets.json` file inside the `/secrets
 The file contains a `Map<String, String>` in `JSON` format.
 
 ## Public TourOptimizer License
-We do not provide any public API-Keys for using our Azure-Endpoints. However, hosting a local Rest-TourOptimizer instance is possible. You can use the limited (max 15 elements) public TourOptimizer License that can be found as a variable in `com.dna.jopt.rest.client.util.testinputcreation.TestRestOptimizationCreator` named `PUBLIC_JSON_LICENSE`. For more information please refer to the TourOptimizer Examples.
+We do not provide any public API-Keys for using our Azure-Endpoints. However, hosting a local Rest-TourOptimizer instance is possible. You can use the signed public evaluation license (max 20 elements, valid until 2028-12-31) in `src/main/resources/jopt-public-evaluation-2028.json`. The method `publicLicenseJSON()` in `com.dna.jopt.rest.client.util.testinputcreation.TestRestOptimizationCreator` reads it from the class path. For more information please refer to the TourOptimizer Examples.
 
 ## Creating an instance of SecretsManager with a Map<String,String>
 

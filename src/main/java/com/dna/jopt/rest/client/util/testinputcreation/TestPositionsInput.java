@@ -28,7 +28,7 @@ import com.dna.jopt.rest.client.model.Position;
  *       ({@link #defaultSydneyNodePositions()}, {@link #defaultSydneyResourcePositions()}).</li>
  *   <li><b>Small</b> &ndash; 6 node positions and 1 resource position
  *       ({@link #defaultSmallSydneyNodePositions()}, {@link #defaultSmallSydneyResourcePositions()}).
- *       The small set stays within the 15-element limit of the free public license.</li>
+ *       The small set stays within the 20-element limit of the free public license.</li>
  * </ul>
  *
  * <p>Both sizes can be scaled with a {@code numRounds} parameter that duplicates

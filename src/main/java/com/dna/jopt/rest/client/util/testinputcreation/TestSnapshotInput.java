@@ -22,7 +22,7 @@ package com.dna.jopt.rest.client.util.testinputcreation;
  * German-city scenario (Cologne, Essen, Bonn, etc.) with nodes, resources, opening/working
  * hours, and optimization options. A license key must be attached separately before
  * submitting the optimization (see
- * {@link TestRestOptimizationCreator#PUBLIC_JSON_LICENSE}).</p>
+ * {@link TestRestOptimizationCreator#publicLicenseJSON()}).</p>
  *
  * <p>This snapshot format is compatible with JOpt Core Java and Core .NET versions.</p>
  *

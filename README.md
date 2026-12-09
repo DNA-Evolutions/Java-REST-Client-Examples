@@ -11,7 +11,7 @@ A fully functional Maven project demonstrating how to interact with the **JOpt.T
 - **Java SDK examples:** [github.com/DNA-Evolutions/Java-TourOptimizer-Examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples)
 - **JavaDocs:** [public.javadoc.dna-evolutions.com](https://public.javadoc.dna-evolutions.com)
 
-> Requires **JOpt.TourOptimizer 1.3.5 or higher**.
+> Requires **JOpt.TourOptimizer 2.1.0 or higher**.
 
 ---
 
@@ -88,7 +88,7 @@ Navigate to [http://localhost:8043](http://localhost:8043) and log in with:
 joptrest
 ```
 
-On the first run Maven downloads dependencies and generates all client classes — this takes a few minutes. A [tutorial video](https://www.youtube.com/watch?v=-LT1xxzrpBE) (~3 minutes) walks through the full sandbox workflow.
+On the first run Maven downloads dependencies and generates all client classes. This takes a few minutes. A [tutorial video](https://www.youtube.com/watch?v=-LT1xxzrpBE) (~3 minutes) walks through the full sandbox workflow.
 
 **System requirements:** at least 2 GB RAM and 2 CPU cores.
 
@@ -175,7 +175,7 @@ The key configuration in `pom.xml` uses the `webclient` library to produce Sprin
 
 This gives you reactive `Mono<T>` and `Flux<T>` return types on every generated API method, compatible with the TourOptimizer's Spring WebFlux backend.
 
-To regenerate from a newer spec, replace the JSON file in `src/main/resources/swagger/` and run `mvn generate-sources`.
+The bundled spec `touroptimizer_spec.json` is the OpenAPI schema of TourOptimizer 2.1.0. To regenerate from a newer spec, replace the JSON file in `src/main/resources/swagger/` and run `mvn generate-sources`.
 
 ---
 
@@ -197,7 +197,7 @@ You have not created the secrets file yet. Run `SecretsCreatorExampleHelper` fro
 finishConnect(..) failed: Connection refused: localhost/127.0.0.1:8081
 ```
 
-If you are running the examples inside the sandbox container, `localhost` refers to the container itself, not your host machine. Use `http://host.docker.internal:8081` instead — this is the simplest fix and requires no network configuration. Alternatively, run TourOptimizer on a shared Docker network and use its container name (e.g. `http://jopt-touroptimizer:8081`). The example `TourOptimizerSimpleLocalDockerExample` in the `touroptimizer/dockerhosted` package is pre-configured for the `host.docker.internal` endpoint.
+If you are running the examples inside the sandbox container, `localhost` refers to the container itself, not your host machine. Use `http://host.docker.internal:8081` instead. This is the simplest fix and requires no network configuration. Alternatively, run TourOptimizer on a shared Docker network and use its container name (e.g. `http://jopt-touroptimizer:8081`). The example `TourOptimizerSimpleLocalDockerExample` in the `touroptimizer/dockerhosted` package is pre-configured for the `host.docker.internal` endpoint.
 
 ---
 
@@ -220,6 +220,8 @@ If you are running the examples inside the sandbox container, `localhost` refers
 - [Maven repository](https://repo.dna-evolutions.com/releases)
 
 ### Evaluation license
+
+The examples use the signed public evaluation license in `src/main/resources/jopt-public-evaluation-2028.json`. It allows up to 20 elements and is valid until 2028-12-31.
 
 Get an extended free license designed for small businesses and customers evaluating the product:  
 [DNA Evolutions Portal](https://www.dna-evolutions.com/portal) *(sign-in required)*

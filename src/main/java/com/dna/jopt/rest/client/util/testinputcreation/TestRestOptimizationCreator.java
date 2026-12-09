@@ -13,6 +13,10 @@ package com.dna.jopt.rest.client.util.testinputcreation;
  * #L%
  */
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,9 +33,10 @@ import com.dna.jopt.rest.client.model.RestOptimization;
  * {@link com.dna.jopt.rest.client.model.Resource}s.
  *
  * <p>The {@link #defaultTouroptimizerTestInput} methods wire up default optimization options
- * (SA pre-optimization iterations, generation count), a 2-hour timeout, and embed a license
+ * (SA pre-optimization iterations, generation count), a 30-minute timeout, and embed a license
  * key via {@link com.dna.jopt.rest.client.model.OptimizationKeySetting}. The built-in
- * {@link #PUBLIC_JSON_LICENSE} constant provides an evaluation license limited to 20 elements.</p>
+ * {@link #publicLicenseJSON()} method reads the signed public evaluation license (20 elements,
+ * valid until 2028-12-31) from the class path.</p>
  *
  * @see TestElementsCreator
  * @see TestPositionsInput
@@ -42,21 +47,28 @@ public class TestRestOptimizationCreator {
 	// Nothing to do
     }
 
-    public static final String PUBLIC_JSON_LICENSE = "{\r\n"
-	    	+ "  \"version\" : \"1.2\",\r\n"
-	    	+ "  \"identifier\" : \"PUBLIC-\",\r\n"
-	    	+ "  \"description\" : \"Key provided to for evaluation purpose from DNA evolutions GmbH.\",\r\n"
-	    	+ "  \"contact\" : \"www.dna-evolutions.com\",\r\n"
-	    	+ "  \"modules\" : [ {\r\n"
-	    	+ "    \"Module:\" : \"Elements\",\r\n"
-	    	+ "    \"max\" : 20\r\n"
-	    	+ "  }, {\r\n"
-	    	+ "    \"Module:\" : \"Date\",\r\n"
-	    	+ "    \"creation\" : \"2025-02-04\",\r\n"
-	    	+ "    \"due\" : \"2029-01-28\"\r\n"
-	    	+ "  } ],\r\n"
-	    	+ "  \"key\" : \"PUBLIC-e6dc49fcbda599f45638d39794fd4f99b062c2ae96864e37ef\"\r\n"
-	    	+ "}";
+    private static final String PUBLIC_LICENSE_RESOURCE = "/jopt-public-evaluation-2028.json";
+
+    /**
+     * Reads the signed public evaluation license from the class path resource
+     * {@code /jopt-public-evaluation-2028.json} (file {@code src/main/resources/jopt-public-evaluation-2028.json}).
+     * The license allows up to 20 elements and is valid until 2028-12-31.
+     *
+     * @return the license as JSON
+     * @throws IllegalStateException if the license file is not on the class path
+     * @throws UncheckedIOException  if the license file cannot be read
+     */
+    public static String publicLicenseJSON() {
+	try (InputStream in = TestRestOptimizationCreator.class.getResourceAsStream(PUBLIC_LICENSE_RESOURCE)) {
+	    if (in == null) {
+		throw new IllegalStateException("The public evaluation license " + PUBLIC_LICENSE_RESOURCE
+			+ " was not found on the class path. Expected it in src/main/resources.");
+	    }
+	    return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+	} catch (IOException e) {
+	    throw new UncheckedIOException("Could not read the public evaluation license " + PUBLIC_LICENSE_RESOURCE, e);
+	}
+    }
 
     /*
      *
@@ -97,13 +109,11 @@ public class TestRestOptimizationCreator {
 
 	//
 	JSONConfig extension = new JSONConfig();
-	extension.setTimeOut("PT2H");
+	// TourOptimizer refuses a synchronous run that asks for more than its synchronous run time limit
+	extension.setTimeOut("PT30M");
 	OptimizationKeySetting keySetting = new OptimizationKeySetting();
 
-	String jsonLicense = PUBLIC_JSON_LICENSE;
-	if (jsonLicenseOpt.isPresent()) {
-	    jsonLicense = jsonLicenseOpt.get();
-	}
+	String jsonLicense = jsonLicenseOpt.orElseGet(TestRestOptimizationCreator::publicLicenseJSON);
 
 	keySetting.jsonLicense(jsonLicense);
 	extension.setKeySetting(keySetting);

@@ -32,8 +32,8 @@ import com.dna.jopt.rest.client.util.testinputcreation.TestRestOptimizationCreat
  *   <li>{@code "azure"} &ndash; your DNA Evolutions Azure API subscription key (leave as
  *       placeholder if running locally only).</li>
  *   <li>{@code "joptlic"} &ndash; the JOpt license JSON. Defaults to
- *       {@link com.dna.jopt.rest.client.util.testinputcreation.TestRestOptimizationCreator#PUBLIC_JSON_LICENSE},
- *       a free evaluation license limited to 20 elements.</li>
+ *       {@link com.dna.jopt.rest.client.util.testinputcreation.TestRestOptimizationCreator#publicLicenseJSON()},
+ *       the signed public evaluation license (20 elements, valid until 2028-12-31).</li>
  * </ul>
  *
  * <p>The file is written via
@@ -61,11 +61,11 @@ public class SecretsCreatorExampleHelper {
 
 	String myAzureApiSecret = "YOUR_DNA_PROVIDED_API_KEY"; // Leave blank, if not present
 
-	// By default we use the limited PUBLIC_JSON_LICENSE. 
+	// By default we use the limited public evaluation license from the class path.
 	// 
 	// Please note: You will only be able to run the RestTourOptimizer in your local docker 
 	// environment if no azureApiSecret is provided using this license.
-	String myJoptTourOptimizerSecret = TestRestOptimizationCreator.PUBLIC_JSON_LICENSE;
+	String myJoptTourOptimizerSecret = TestRestOptimizationCreator.publicLicenseJSON();
 
 	/*
 	 * 

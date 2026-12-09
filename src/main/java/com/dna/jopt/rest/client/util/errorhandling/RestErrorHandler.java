@@ -22,6 +22,7 @@ import org.reactivestreams.Publisher;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 import com.dna.jopt.rest.client.model.ElementConnection;
+import com.dna.jopt.rest.client.model.ErrorResponse;
 import com.dna.jopt.rest.client.model.Position;
 import com.dna.jopt.rest.client.model.RestOptimization;
 import com.dna.jopt.rest.client.model.Solution;
@@ -42,6 +43,10 @@ import reactor.core.publisher.Mono;
  * {@link org.springframework.web.reactive.function.client.WebClientResponseException} is caught,
  * the response body is deserialized into the expected model type so that server-side error
  * details (e.g. validation messages) are preserved instead of being lost.</p>
+ *
+ * <p>Since TourOptimizer 2.1.0 every 4xx and 5xx body is an
+ * {@link com.dna.jopt.rest.client.model.ErrorResponse}. Its fields are reported first; the
+ * model types below are the fallback for other bodies.</p>
  *
  * <p>Supported model types:</p>
  * <ul>
@@ -78,6 +83,10 @@ public class RestErrorHandler {
 
 		String responseBody = we.getResponseBodyAsString();
 
+		if (reportErrorResponse(mapper, responseBody)) {
+		    return Mono.empty();
+		}
+
 		try {
 		    List<Position> poss = mapper.readValue(responseBody, new TypeReference<List<Position>>() {
 		    });
@@ -107,6 +116,10 @@ public class RestErrorHandler {
 		WebClientResponseException we = (WebClientResponseException) t;
 
 		String responseBody = we.getResponseBodyAsString();
+
+		if (reportErrorResponse(mapper, responseBody)) {
+		    return Mono.empty();
+		}
 
 		try {
 		    Status health = mapper.readValue(responseBody, new TypeReference<Status>() {
@@ -142,6 +155,10 @@ public class RestErrorHandler {
 		WebClientResponseException we = (WebClientResponseException) t;
 
 		String responseBody = we.getResponseBodyAsString();
+
+		if (reportErrorResponse(mapper, responseBody)) {
+		    return Mono.empty();
+		}
 
 		try {
 		    List<ElementConnection> cons = mapper.readValue(responseBody,
@@ -179,6 +196,10 @@ public class RestErrorHandler {
 
 		String responseBody = we.getResponseBodyAsString();
 
+		if (reportErrorResponse(mapper, responseBody)) {
+		    return Mono.empty();
+		}
+
 		try {
 		    RestOptimization opti = mapper.readValue(responseBody, new TypeReference<RestOptimization>() {
 		    });
@@ -209,6 +230,10 @@ public class RestErrorHandler {
 
 		String responseBody = we.getResponseBodyAsString();
 
+		if (reportErrorResponse(mapper, responseBody)) {
+		    return Mono.empty();
+		}
+
 		try {
 		    Solution solution = mapper.readValue(responseBody, new TypeReference<Solution>() {
 		    });
@@ -224,6 +249,37 @@ public class RestErrorHandler {
 	    return Mono.empty();
 	};
 
+    }
+
+    /**
+     * Reads the error body of TourOptimizer 2.1.0 and higher, an
+     * {@link com.dna.jopt.rest.client.model.ErrorResponse}, and reports its fields.
+     *
+     * @param mapper       the mapper of the API client
+     * @param responseBody the body of the error response
+     * @return true if the body was an ErrorResponse
+     */
+    private static boolean reportErrorResponse(ObjectMapper mapper, String responseBody) {
+
+	try {
+	    ErrorResponse error = mapper.readValue(responseBody, ErrorResponse.class);
+
+	    if (error == null || error.getStatus() == null || error.getMessage() == null) {
+		return false;
+	    }
+
+	    String report = "Server error " + error.getStatus() + " " + error.getError() + ": " + error.getMessage()
+		    + " (reasonCode: " + error.getReasonCode() + ", path: " + error.getPath() + ", requestId: "
+		    + error.getRequestId() + ", timestamp: " + error.getTimestamp() + ")";
+
+	    logger.warn(report);
+	    System.out.println(report);
+
+	    return true;
+
+	} catch (JsonProcessingException e) {
+	    return false;
+	}
     }
 
 }

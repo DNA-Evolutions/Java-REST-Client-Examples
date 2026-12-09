@@ -143,7 +143,7 @@ public class WebhookTestServer {
             String path   = exchange.getRequestURI().getPath();
             String method = exchange.getRequestMethod();
 
-            // Liveness ping — useful for verifying Docker networking before running a job
+            // Liveness ping - useful for verifying Docker networking before running a job
             if ("GET".equalsIgnoreCase(method) && path.endsWith("/ping")) {
                 respond(exchange, 200, "pong");
                 System.out.println("[PING] " + Instant.now());
@@ -178,34 +178,34 @@ public class WebhookTestServer {
             if (secret.isBlank()) {
                 verificationResult = "SKIPPED (no secret configured)";
             } else if ("sha256=unsigned".equals(sigHeader)) {
-                verificationResult = "UNSIGNED — payload was not signed by server";
+                verificationResult = "UNSIGNED - payload was not signed by server";
             } else {
                 verificationResult = verifySignature(bodyBytes, sigHeader)
-                        ? "OK — signature valid"
-                        : "FAILED — signature mismatch (wrong secret?)";
+                        ? "OK - signature valid"
+                        : "FAILED - signature mismatch (wrong secret?)";
             }
 
             // Print to console
-            System.out.println("╔══════════════════════════════════════════════════╗");
-            System.out.printf ("║  Webhook #%-3d received at %s%n", num, received);
-            System.out.println("╠══════════════════════════════════════════════════╣");
-            System.out.println("║  Headers:");
+            System.out.println("+==================================================+");
+            System.out.printf ("|  Webhook #%-3d received at %s%n", num, received);
+            System.out.println("+==================================================+");
+            System.out.println("|  Headers:");
             for (Map.Entry<String, List<String>> h : headers.entrySet()) {
-                System.out.printf("║    %-30s %s%n", h.getKey() + ":", h.getValue());
+                System.out.printf("|    %-30s %s%n", h.getKey() + ":", h.getValue());
             }
-            System.out.println("╠══════════════════════════════════════════════════╣");
-            System.out.println("║  Body:");
+            System.out.println("+==================================================+");
+            System.out.println("|  Body:");
             // Pretty-print JSON by inserting newlines after { , }
             String pretty = body
                 .replace(",\"", ",\n    \"")
                 .replace("{\"", "{\n    \"")
                 .replace("}", "\n}");
             for (String line : pretty.split("\n")) {
-                System.out.println("║    " + line);
+                System.out.println("|    " + line);
             }
-            System.out.println("╠══════════════════════════════════════════════════╣");
-            System.out.println("║  Signature verification: " + verificationResult);
-            System.out.println("╚══════════════════════════════════════════════════╝");
+            System.out.println("+==================================================+");
+            System.out.println("|  Signature verification: " + verificationResult);
+            System.out.println("+==================================================+");
             System.out.println();
 
             respond(exchange, 200, "OK");

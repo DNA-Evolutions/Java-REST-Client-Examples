@@ -355,8 +355,9 @@ public class TourOptimizerRestCaller {
 
     public JobAcceptedResponse optimizeFireAndForget(String xTenantId, RestOptimization optimization) {
 
-	// Trigger the Optimization
-	Mono<JobAcceptedResponse> resultAcceptenceMono = this.geoFafOptimizerApi.createJob(xTenantId, optimization);
+	// Trigger the Optimization (no Idempotency-Key header: pass a key to make a retry safe)
+	Mono<JobAcceptedResponse> resultAcceptenceMono = this.geoFafOptimizerApi.createJob(xTenantId, optimization,
+		null);
 
 	return resultAcceptenceMono.block(Duration.ofSeconds(20));
 

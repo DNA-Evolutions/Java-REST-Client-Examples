@@ -104,7 +104,7 @@ public class TourOptimizerFromJSONPartsExample {
 	// Attach a key
 
 	OptimizationKeySetting keySettings = new OptimizationKeySetting();
-	keySettings.setJsonLicense(TestRestOptimizationCreator.PUBLIC_JSON_LICENSE);
+	keySettings.setJsonLicense(TestRestOptimizationCreator.publicLicenseJSON());
 	opti.getExtension().setKeySetting(keySettings);
 
 	/*

@@ -98,7 +98,7 @@ public class TourOptimizerWebhookExample {
 	    }
 
 	    /*
-	     * 3) Prepare test data — small Sydney node and resource positions
+	     * 3) Prepare test data - small Sydney node and resource positions
 	     */
 	    List<Position> nodePoss = TestPositionsInput.defaultSmallSydneyNodePositions();
 	    List<Position> resourcePoss = TestPositionsInput.defaultSmallSydneyResourcePositions();
@@ -172,7 +172,7 @@ public class TourOptimizerWebhookExample {
 	mongoSettings.setSecret("");
 	mongoSettings.setExpiry("PT48H");
 
-	// Webhook configuration — TourOptimizer will POST to this URL when the job completes
+	// Webhook configuration - TourOptimizer will POST to this URL when the job completes
 	mongoSettings.setCompletionWebhookUrl(
 		"http://host.docker.internal:" + WEBHOOK_PORT + "/webhook");
 	mongoSettings.setCompletionWebhookSecret(WEBHOOK_SECRET);
