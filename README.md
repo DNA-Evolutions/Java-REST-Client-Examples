@@ -80,6 +80,8 @@ docker run -it -d \
 
 The `-v` flag mounts your current directory so your changes and `secrets.json` survive restarts.
 
+In Git Bash on Windows, put `MSYS_NO_PATHCONV=1` in front of every `docker run` with a `-v` mount in this README (`MSYS_NO_PATHCONV=1 docker run -it -d ...`). Without it, Git Bash rewrites the container path of the mount and the mount fails.
+
 ### Open the sandbox
 
 Navigate to [http://localhost:8043](http://localhost:8043) and log in with:
