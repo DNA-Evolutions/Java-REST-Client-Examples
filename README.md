@@ -9,7 +9,7 @@ A fully functional Maven project demonstrating how to interact with the **JOpt.T
 - **Sandbox quickstart:** [dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart](https://dna-evolutions.com/docs/getting-started/quickstart/jopt_sandboxes_quickstart)
 - **Interactive API:** [dna-evolutions.com/api](https://dna-evolutions.com/api/)
 - **Java SDK examples:** [github.com/DNA-Evolutions/Java-TourOptimizer-Examples](https://github.com/DNA-Evolutions/Java-TourOptimizer-Examples)
-- **JavaDocs:** [public.javadoc.dna-evolutions.com](https://public.javadoc.dna-evolutions.com)
+- **JavaDocs:** [www.dna-evolutions.com/javadoc](https://www.dna-evolutions.com/javadoc/)
 
 > Requires **JOpt.TourOptimizer 2.1.0 or higher**.
 
@@ -211,7 +211,7 @@ If you are running the examples inside the sandbox container, `localhost` refers
 - [Getting started](https://www.dna-evolutions.com/docs/getting-started)
 - [Special features overview](https://dna-evolutions.com/docs/learn-and-explore/special/special_features)
 - [Interactive API testing](https://dna-evolutions.com/api/)
-- [JavaDocs](https://public.javadoc.dna-evolutions.com)
+- [JavaDocs](https://www.dna-evolutions.com/javadoc/)
 
 ### Code and registry
 
